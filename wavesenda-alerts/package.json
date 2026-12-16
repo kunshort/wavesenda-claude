@@ -1,0 +1,13 @@
+{
+  "name": "@wavesenda/claude-alerts",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Claude Code plugin — WhatsApp alerts when your agent is blocked or has finished.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

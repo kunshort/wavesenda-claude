@@ -1,0 +1,7 @@
+{
+  "name": "wavesenda-alerts",
+  "description": "WhatsApp alerts from Claude Code — told when your agent is blocked or has finished, on the phone in your pocket.",
+  "version": "1.0.0",
+  "homepage": "https://wavesenda.com/docs/claude",
+  "license": "MIT"
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "wavesenda": {
+      "command": "npx",
+      "args": ["-y", "@kunshort/wavesenda-mcp"],
+      "env": {
+        "WAVESENDA_API_KEY": "${WAVESENDA_API_KEY}",
+        "WAVESENDA_BASE_URL": "${WAVESENDA_BASE_URL:-}"
+      }
+    }
+  }
+}
