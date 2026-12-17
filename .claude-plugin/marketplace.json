@@ -1,0 +1,13 @@
+{
+  "name": "wavesenda",
+  "owner": {
+    "name": "Kunshort",
+    "url": "https://wavesenda.com"
+  },
+  "plugins": [
+    {
+      "source": "./wavesenda-alerts",
+      "category": "notifications"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ blocked waiting for a person, one when a long task finishes — and a
 `send_alert` tool covers the cases only the model can judge.
 
 ```
-/plugin marketplace add kunshort/wavesenda
+/plugin marketplace add kunshort/wavesenda-claude
 /plugin install wavesenda-alerts@wavesenda
 ```
 
@@ -86,7 +86,26 @@ watching.
 
 ## Publishing
 
-The marketplace manifest at the repository root points at this directory, so
-`/plugin marketplace add kunshort/wavesenda` works from a checkout. Publishing
-publicly means mirroring `integrations/claude/` and the manifest to a public
-repository — this one holds the product.
+This directory is a complete marketplace: the manifest beside this file points
+at `./wavesenda-alerts`, so nothing outside it is needed. That is what makes
+the mirror a subtree split rather than a copy.
+
+```sh
+git subtree split --prefix=integrations/claude -b claude-plugin
+git push git@github.com:kunshort/wavesenda-claude.git claude-plugin:main
+```
+
+Re-run both lines on each release. This repository stays authoritative — it is
+where `make test-claude` runs — and the public one is only a view of this
+directory, so the two cannot drift.
+
+Installing from a checkout, without the public repository, takes a path:
+
+```
+/plugin marketplace add ./integrations/claude
+```
+
+The plugin's MCP server is the published `@kunshort/wavesenda-mcp`, not the
+source in `sdks/mcp`. A release that changes a tool has to publish that package
+too, or an installed plugin will keep running the previous one. The hooks are
+unaffected — they call the API directly and never load the MCP server.
