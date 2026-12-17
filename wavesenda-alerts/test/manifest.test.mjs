@@ -9,6 +9,20 @@ const marketplace = resolve(plugin, '..')
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 
+test('the marketplace entry is installable by name', () => {
+  /* `claude plugin install <name>@<marketplace>` resolves the name from this
+     entry, not from the plugin's own manifest. Without it the marketplace
+     still validates and still clones — and every install fails with "not
+     found in marketplace", which points at the wrong file entirely. */
+  const manifest = read(join(marketplace, '.claude-plugin/marketplace.json'))
+  const entry = manifest.plugins[0]
+  const plugin = read(join(marketplace, entry.source, '.claude-plugin/plugin.json'))
+
+  assert.equal(entry.name, 'wavesenda-alerts')
+  assert.equal(entry.name, plugin.name, 'the two manifests disagree on the name')
+  assert.ok(entry.description, 'the gallery shows this')
+})
+
 test('the marketplace points at a plugin that is actually there', () => {
   /* A wrong `source` fails at install time on somebody else's machine, which
      is the worst place to find out. It is a relative path, so it broke once

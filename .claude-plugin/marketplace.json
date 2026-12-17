@@ -1,13 +1,22 @@
 {
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "wavesenda",
+  "description": "WhatsApp infrastructure for Claude Code — be told on your phone when an agent is blocked or has finished.",
   "owner": {
     "name": "Kunshort",
     "url": "https://wavesenda.com"
   },
   "plugins": [
     {
+      "name": "wavesenda-alerts",
+      "description": "WhatsApp alerts when Claude Code needs you — blocked waiting for a decision, or a long task finished. The key it holds can only reach you, never your customers.",
+      "author": {
+        "name": "Kunshort"
+      },
       "source": "./wavesenda-alerts",
-      "category": "notifications"
+      "category": "notifications",
+      "homepage": "https://wavesenda.com/docs/claude",
+      "keywords": ["whatsapp", "alerts", "notifications", "hooks", "mcp"]
     }
   ]
 }
